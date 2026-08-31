@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Access denied — CV Architect{% endblock %}{% block content %}<section class="error-page"><div><span class="error-code">403</span><h1>This page is private.</h1><p>You do not have permission to view this resource.</p><a class="btn btn-primary" href="{{ url_for('main.landing') }}">Return home</a></div></section>{% endblock %}

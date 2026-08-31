@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — CV Architect{% endblock %}
+{% block content %}
+<section class="dashboard-page"><div class="container">
+  <div class="dashboard-head"><div><span class="eyebrow">Your workspace</span><h1>Good to see you, {{ current_user.name.split()[0] }}.</h1><p>This protected dashboard is ready for the CV tools coming in the next phase.</p></div><button class="btn btn-primary" type="button" disabled title="CV creation arrives in Phase 3">Create new CV</button></div>
+  <div class="workspace-grid">
+    <aside class="profile-card"><div class="profile-avatar">{{ current_user.name[:1]|upper }}</div><h2>{{ current_user.name }}</h2><p>{{ current_user.email }}</p><span class="status-pill">Account active</span></aside>
+    <div class="empty-state"><div class="empty-icon" aria-hidden="true">↗</div><h2>Your CV collection starts here.</h2><p>Account setup and protected access are complete. CV creation, templates, editing, and export are intentionally reserved for the next implementation phase.</p><div class="phase-list"><span>✓ Secure sign-in</span><span>✓ Private dashboard</span><span>Next: CV creation</span></div></div>
+  </div>
+</div></section>
+{% endblock %}

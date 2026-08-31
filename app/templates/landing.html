@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}CV Architect — Design your next opportunity{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Your experience, beautifully structured</span>
+      <h1>Build a CV that opens the right doors.</h1>
+      <p class="hero-lead">Turn your professional story into a clear, polished CV—without wrestling with layout, spacing, or formatting.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Build your CV <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="#templates">Explore templates</a>
+      </div>
+      <div class="trust-row" aria-label="Product highlights">
+        <span>Live preview</span><span>6 designs</span><span>A4-ready export</span>
+      </div>
+    </div>
+    <div class="cv-stage" aria-label="CV preview example">
+      <div class="floating-note note-top">6 polished styles</div>
+      <article class="cv-paper">
+        <header class="cv-paper-head"><div class="avatar-placeholder">AN</div><div><h2>Amira Nassar</h2><p>Product Designer</p></div></header>
+        <div class="cv-paper-body">
+          <div class="cv-main">
+            <h3>Profile</h3><p>Designing thoughtful digital products that make complex work feel simple.</p>
+            <h3>Experience</h3><strong>Senior Product Designer</strong><small>Northstar Studio · 2022—Present</small>
+            <div class="line long"></div><div class="line medium"></div>
+          </div>
+          <aside class="cv-side"><h3>Expertise</h3><span>Product strategy</span><span>UX research</span><span>Design systems</span><h3>Contact</h3><div class="line"></div><div class="line short"></div></aside>
+        </div>
+      </article>
+      <div class="floating-note note-bottom">Ready for A4 PDF</div>
+    </div>
+  </div>
+</section>
+
+<section id="templates" class="section">
+  <div class="container">
+    <div class="section-heading"><span class="eyebrow">Made for every career chapter</span><h2>Six styles. One consistent story.</h2><p>Your information stays intact when you switch designs.</p></div>
+    <div class="template-grid">
+      {% for name, class_name, label in [('Classic','classic','Timeless & clear'),('Modern','modern','Calm & contemporary'),('Bold','bold','Confident hierarchy'),('Creative','creative','Expressive & focused'),('Elegant','elegant','Refined whitespace'),('Premium','premium','Structured sidebar')] %}
+      <article class="template-card"><div class="template-thumb template-{{ class_name }}"><span></span><i></i><i></i><i></i></div><div><h3>{{ name }}</h3><p>{{ label }}</p></div></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section section-tint">
+  <div class="container">
+    <div class="section-heading"><span class="eyebrow">Built around your momentum</span><h2>From blank page to confident application.</h2></div>
+    <div class="feature-grid">
+      <article><span class="feature-number">01</span><h3>Write with clarity</h3><p>Guided sections keep every detail focused and easy to scan.</p></article>
+      <article><span class="feature-number">02</span><h3>See every change</h3><p>A live document preview keeps the result visible while you work.</p></article>
+      <article><span class="feature-number">03</span><h3>Present professionally</h3><p>Print-minded layouts are designed for reliable A4 output.</p></article>
+      <article><span class="feature-number">04</span><h3>Keep control</h3><p>Your private workspace is protected by secure account access.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section how-it-works">
+  <div class="container">
+    <div class="section-heading"><span class="eyebrow">How it works</span><h2>Three steps to a stronger first impression.</h2></div>
+    <ol class="steps">
+      <li><span>1</span><div><h3>Enter your story</h3><p>Add experience, education, skills, and projects.</p></div></li>
+      <li><span>2</span><div><h3>Choose a direction</h3><p>Select a design that fits your field and personality.</p></div></li>
+      <li><span>3</span><div><h3>Download and share</h3><p>Export a professional CV ready for the next opportunity.</p></div></li>
+    </ol>
+    <div class="cta-panel"><div><span class="eyebrow eyebrow-light">Your next chapter starts here</span><h2>Ready to shape your professional story?</h2></div><a class="btn btn-light" href="{{ url_for('auth.register') }}">Create your account</a></div>
+  </div>
+</section>
+{% endblock %}
